@@ -1,0 +1,25 @@
+{
+	"name": "landrays",
+	"version": "1.0.0",
+	"description": "See where you can build on any US lot: size, owner, build acres, flood, septic, sewer, water and nearby sales.",
+	"author": {
+		"name": "O2A2 LLC",
+		"email": "support@landrays.com"
+	},
+	"homepage": "https://landrays.com/connect",
+	"repository": "https://github.com/r35inc/landrays-plugin",
+	"license": "MIT",
+	"keywords": [
+		"land",
+		"real estate",
+		"property",
+		"parcels",
+		"maps"
+	],
+	"logo": "assets/logo.png",
+	"mcpServers": {
+		"landrays": {
+			"url": "https://landrays.com/mcp"
+		}
+	}
+}

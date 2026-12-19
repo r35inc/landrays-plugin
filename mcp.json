@@ -1,0 +1,22 @@
+{
+	"$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+	"mcpServers": {
+		"landrays": {
+			"type": "streamable-http",
+			"url": "https://landrays.com/mcp",
+			"extensions": {
+				"com.openai": {
+					"auth": {
+						"type": "oauth",
+						"authorizationUrl": "https://landrays.com/oauth/authorize",
+						"tokenUrl": "https://landrays.com/oauth/token",
+						"registrationUrl": "https://landrays.com/oauth/register",
+						"client": {
+							"mode": "dcr"
+						}
+					}
+				}
+			}
+		}
+	}
+}

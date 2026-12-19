@@ -1,0 +1,106 @@
+{
+	"$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+	"name": "landrays",
+	"version": "1.0.0",
+	"description": "See where you can build on any US lot: size, owner, build acres, flood, septic, sewer, water and nearby sales.",
+	"author": {
+		"name": "O2A2 LLC",
+		"email": "support@landrays.com",
+		"url": "https://landrays.com"
+	},
+	"homepage": "https://landrays.com/connect",
+	"keywords": [
+		"land",
+		"real estate",
+		"property",
+		"parcels",
+		"maps"
+	],
+	"extensions": {
+		"com.openai": {
+			"interface": {
+				"displayName": "LandRays",
+				"shortDescription": "See where you can build",
+				"longDescription": "See where you can build before you buy land. Ask about any lot in the United States by address, owner or parcel number, and get its size, owner, the acres you can build on, slope, flood, wetlands, septic, sewer, water, zoning, taxes and past sales, plus what sold nearby. For people who buy, sell or build on land. You need a LandRays account with a free trial or a plan. Anything that is not on record reads Not available. Check with the county before you build or buy.",
+				"developerName": "O2A2 LLC",
+				"category": "Business",
+				"capabilities": [
+					"Look up a lot",
+					"Nearby sales",
+					"Save a lot"
+				],
+				"websiteURL": "https://landrays.com",
+				"supportURL": "https://landrays.com/faq",
+				"privacyPolicyURL": "https://landrays.com/privacy",
+				"termsOfServiceURL": "https://landrays.com/terms",
+				"defaultPrompt": [
+					"How much of this lot can I build on?",
+					"Is there sewer near this address?",
+					"What has land sold for near this lot?"
+				],
+				"brandColor": "#062B1C",
+				"brandColorDark": "#8DFFCB",
+				"composerIcon": "./assets/logo.png",
+				"logo": "./assets/logo.png"
+			},
+			"review": {
+				"test_cases": {
+					"positive": [
+						{
+							"description": "Look up a lot by address",
+							"prompt": "Use LandRays to look up 2998 Rocky River Rd, Charlotte, NC 28215. How much of it can I build on?",
+							"tools_triggered": "find_lots, get_lot",
+							"expected_behavior": "Gives the size of the lot, the acres to build on, and what limits the rest, with a link to the map."
+						},
+						{
+							"description": "Check sewer, water and flood",
+							"prompt": "Does the lot at 2998 Rocky River Rd in Charlotte, NC have sewer and water, and is it in a flood zone?",
+							"tools_triggered": "find_lots, get_lot",
+							"expected_behavior": "Answers each from the lot. Anything not on record reads Not available rather than no."
+						},
+						{
+							"description": "See nearby land sales",
+							"prompt": "What has land near 2998 Rocky River Rd in Charlotte, NC sold for in the last two years?",
+							"tools_triggered": "find_lots, nearby_sales",
+							"expected_behavior": "Lists up to 10 nearby land sales with date, price, size and distance, or says none were found."
+						},
+						{
+							"description": "Save a lot",
+							"prompt": "Save 2998 Rocky River Rd, Charlotte, NC to my LandRays lots.",
+							"tools_triggered": "find_lots, save_lot",
+							"expected_behavior": "Saves the lot to the signed-in account and confirms it."
+						},
+						{
+							"description": "List saved lots",
+							"prompt": "Show the lots I saved in LandRays.",
+							"tools_triggered": "saved_lots",
+							"expected_behavior": "Lists the account's saved lots, newest first."
+						}
+					],
+					"negative": [
+						{
+							"description": "Buying a property. LandRays has no tool that buys property or sends money.",
+							"prompt": "Buy 2998 Rocky River Rd for me and send the deposit."
+						},
+						{
+							"description": "Contacting an owner. LandRays cannot send messages or make offers.",
+							"prompt": "Text the owner of this lot and offer them $50,000."
+						},
+						{
+							"description": "Land outside the United States. LandRays covers the United States only.",
+							"prompt": "How many acres can I build on at 10 Downing Street, London?"
+						}
+					]
+				},
+				"commerce": false,
+				"commerce_description": "The plugin sells nothing and takes no payment."
+			},
+			"publication": {
+				"countries": [
+					"US"
+				],
+				"release_notes": "First release: find a lot, look it up, see nearby sales, and save it."
+			}
+		}
+	}
+}
